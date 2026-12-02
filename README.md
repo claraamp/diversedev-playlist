@@ -63,22 +63,27 @@ Foi pensado para quem quer montar e controlar uma sequência de músicas de form
 
 _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escreve a sua._
 
-- **Lista ligada (playlist):** _Pessoa 1_
+- **Lista duplamente ligada (playlist):** feita do zero com funções e objetos, sem classes (`src/listaLigada.js`). Guarda as músicas na ordem em que serão tocadas. Cada nó aponta para o anterior e o próximo, então remover e mover só religam ponteiros, sem deslocar os outros elementos como aconteceria num array. A lista guarda `inicio`, `fim` e `tamanho`; o ponteiro `fim` deixa a adição no final em O(1).
 - **Fila (tocar em seguida):** _Pessoa 2_
 - **Pilha (histórico do voltar):** _Pessoa 3_
 - **Map e Set (biblioteca):** _Pessoa 4_
 
 ## Alternativas consideradas
 
-_Que outras estruturas poderiam resolver e por que não foram usadas._
+- **Array para a playlist:** remover ou mover uma música do meio exige deslocar todos os elementos seguintes (`splice` é O(n) em deslocamentos). Na lista ligada, a operação é só religar ponteiros.
+- **Lista simplesmente ligada:** para remover um nó seria preciso percorrer a lista até o anterior dele. Na lista dupla o nó já conhece os dois vizinhos, e desligá-lo é O(1).
 
 - Dados mockados em vez da API TheAudioDB: _justificar_
 
 ## Complexidade
 
-| Operação | Big O | Observação |
-| -------- | ----- | ---------- |
-|          |       |            |
+| Operação                        | Big O | Observação                                      |
+| ------------------------------- | ----- | ----------------------------------------------- |
+| Adicionar música no fim (lista) | O(1)  | Ponteiro `fim`                                  |
+| Buscar música por id (lista)    | O(n)  | Percorre a partir do início                     |
+| Remover música (lista)          | O(n)  | Busca O(n); desligar o nó é O(1)                |
+| Mover música de posição (lista) | O(n)  | Busca e caminhada até a posição; religar é O(1) |
+| Converter a playlist em array   | O(n)  | Usado pela interface e para buscar/ordenar      |
 
 ## Recursão
 
@@ -86,7 +91,7 @@ _Qual função é recursiva e onde está._
 
 ## Registro de uso de IA
 
-| Onde                             | O que foi aceito                                                                                                                | O que foi rejeitado e por quê                                                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                   | —                                                                                                                                                  |
+| Onde                             | O que foi aceito                                                                                                                                                | O que foi rejeitado e por quê                                                                                              |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                                                   | —                                                                                                                          |
 | Estrutura inicial do repositório | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes. | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado. |
