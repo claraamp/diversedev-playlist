@@ -19,3 +19,5 @@ function estaVazia(fila) {
 function tamanho(fila) {
   return fila.tamanho;
 }
+
+module.exports = { criarFila, estaVazia, tamanho };
