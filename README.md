@@ -1,0 +1,94 @@
+# Playlist de Músicas
+
+Projeto integrador do módulo Fundamentos de JavaScript (Ada Tech).
+
+## Integrantes
+
+| Parte                                       | Responsável | Arquivo                         |
+| ------------------------------------------- | ----------- | ------------------------------- |
+| 1. Playlist (lista ligada)                  | Clara       | `src/listaLigada.js`            |
+| 2. Fila "tocar em seguida"                  | Roberta     | `src/fila.js`                   |
+| 3. Player (próxima e voltar)                | Sabinnie    | `src/player.js`                 |
+| 4. Biblioteca, recursão e arquivo principal | Mirely      | `src/biblioteca.js`, `index.js` |
+
+## Como trabalhamos no repositório
+
+Regras do enunciado (o histórico de commits é avaliado):
+
+- Cada integrante faz commits com a própria conta do GitHub.
+- Cada parte tem um responsável, e cada um cria e commita os próprios arquivos.
+- Commits pequenos e frequentes, com mensagens que digam o que mudou
+  (ex.: `Implementa remover tratando início, meio e fim da lista`).
+- Nada de um único commit grande no fim, nem um integrante subindo o código de outro.
+
+Ao criar o arquivo de testes da sua parte, adicione-o ao script `test` do `package.json`
+(ex.: `node tests/listaLigada.test.js && node tests/fila.test.js`).
+
+### Fluxo com branches
+
+Ninguém commita direto na `main`. Cada parte é feita numa branch própria e entra por Pull Request.
+
+| Parte                             | Branch              |
+| --------------------------------- | ------------------- |
+| 1. Lista ligada                   | `feat/lista-ligada` |
+| 2. Fila                           | `feat/fila`         |
+| 3. Player                         | `feat/player`       |
+| 4. Biblioteca e arquivo principal | `feat/biblioteca`   |
+
+```bash
+git switch main && git pull           # parte da main atualizada
+git switch -c feat/minha-parte        # cria a branch (só na primeira vez)
+# ... commits pequenos ...
+git push -u origin feat/minha-parte   # envia a branch
+```
+
+1. Abra um Pull Request da sua branch para a `main` no GitHub.
+2. Outra pessoa do grupo revisa e aprova.
+3. Faça o merge com **"Create a merge commit"**. Não use "Squash and merge":
+   ele junta todos os commits em um só e apaga o histórico de commits pequenos.
+4. Se a `main` mudou enquanto você trabalhava: `git switch feat/minha-parte && git merge main`.
+
+## Como rodar
+
+- Interface: abrir `index.html` com um servidor local (extensão Live Server do VS Code ou `npx serve`).
+- Testes: `npm test`. Se nada for impresso, todos passaram.
+
+## Descrição do sistema
+
+_O que o sistema faz e para quem._
+
+## Estruturas usadas
+
+_Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escreve a sua._
+
+- **Lista ligada (playlist):** _Pessoa 1_
+- **Fila (tocar em seguida):** _Pessoa 2_
+- **Pilha (histórico do voltar):** _Pessoa 3_
+- **Map e Set (biblioteca):** _Pessoa 4_
+
+## Alternativas consideradas
+
+_Que outras estruturas poderiam resolver e por que não foram usadas._
+
+- Dados mockados em vez da API TheAudioDB: _justificar_
+
+## Complexidade
+
+| Operação | Big O | Observação |
+| -------- | ----- | ---------- |
+|          |       |            |
+
+## Recursão
+
+_Qual função é recursiva e onde está._
+
+## Registro de uso de IA
+
+Ferramenta: Claude (Anthropic). Sessão de planejamento conduzida por Clara em 01 e 02/12/2026.
+A IA **não** implementou nenhuma estrutura nem escreveu os testes: os corpos das funções e os
+`console.assert` ficam a cargo de cada responsável.
+
+| Onde                             | O que foi aceito                                                                                                                | O que foi rejeitado e por quê                                                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                   | —                                                                                                                                                  |
+| Estrutura inicial do repositório | Pastas, `package.json`, `.gitignore`, este README e o esqueleto da lista ligada (assinaturas e comentários, sem implementação). | Primeira versão com os arquivos de todas as partes: rejeitada para que cada integrante crie e commite os próprios arquivos, como pede o enunciado. |
