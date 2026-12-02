@@ -87,16 +87,64 @@ export function remover(lista, id) {
 }
 
 /**
+ * Devolve o nó que está na posição informada (começando em 0).
+ * Função interna; a posição já chega validada.
+ * O(n)
+ */
+function noNaPosicao(lista, posicao) {
+  let atual = lista.inicio;
+  for (let i = 0; i < posicao; i++) {
+    atual = atual.proxima;
+  }
+  return atual;
+}
+
+/**
+ * Liga um nó solto na posição informada (0 até tamanho).
+ */
+function ligarNaPosicao(lista, no, posicao) {
+  if (posicao === lista.tamanho) {
+    ligarNoFim(lista, no);
+    return;
+  }
+
+  const referencia = noNaPosicao(lista, posicao); // o nó entra antes dele
+  no.proxima = referencia;
+  no.anterior = referencia.anterior;
+
+  if (referencia.anterior !== null) {
+    referencia.anterior.proxima = no;
+  } else {
+    lista.inicio = no; // entrou na posição 0
+  }
+  referencia.anterior = no;
+  lista.tamanho++;
+}
+
+/**
  * Move a música com o id informado para uma nova posição (começando em 0).
- * Ideia: desligar o nó de onde está e religá-lo na posição de destino.
- * Decidir o que fazer com posição inválida (< 0 ou >= tamanho).
  * @param {object} lista
  * @param {string} id
  * @param {number} novaPosicao
  * @returns {boolean} true se moveu, false se não encontrou ou posição inválida
  */
 export function mover(lista, id, novaPosicao) {
-  // TODO
+  if (
+    !Number.isInteger(novaPosicao) ||
+    novaPosicao < 0 ||
+    novaPosicao >= lista.tamanho
+  ) {
+    return false;
+  }
+
+  const no = buscarNo(lista, id);
+  if (no === null) {
+    return false;
+  }
+
+  desligarNo(lista, no);
+  ligarNaPosicao(lista, no, novaPosicao);
+  return true;
 }
 
 /**

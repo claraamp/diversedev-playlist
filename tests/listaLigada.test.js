@@ -197,3 +197,54 @@ function listaEstaConsistente(lista) {
     "remover de lista vazia devolve null",
   );
 }
+
+// --- mover ---
+{
+  const casos = [
+    // [id, nova posição, ordem esperada]
+    ["a", 2, "bca"], // primeiro para o fim
+    ["c", 0, "cab"], // último para o início
+    ["a", 1, "bac"], // primeiro para o meio
+    ["c", 1, "acb"], // último para o meio
+    ["b", 0, "bac"], // meio para o início
+    ["b", 2, "acb"], // meio para o fim
+    ["b", 1, "abc"], // para a mesma posição
+  ];
+  for (const [id, posicao, esperado] of casos) {
+    const lista = listaABC();
+    const moveu = mover(lista, id, posicao);
+    const descricao = `mover ${id} para ${posicao}`;
+    console.assert(moveu === true, `${descricao} devolve true`);
+    console.assert(
+      idsNaOrdem(lista) === esperado,
+      `${descricao} dá ${esperado}`,
+    );
+    console.assert(lista.tamanho === 3, `${descricao} mantém o tamanho`);
+    console.assert(
+      listaEstaConsistente(lista),
+      `${descricao} mantém a lista consistente`,
+    );
+  }
+
+  const lista = listaABC();
+  console.assert(
+    mover(lista, "a", 3) === false,
+    "mover para posição >= tamanho devolve false",
+  );
+  console.assert(
+    mover(lista, "a", -1) === false,
+    "mover para posição negativa devolve false",
+  );
+  console.assert(
+    mover(lista, "a", 1.5) === false,
+    "mover para posição não inteira devolve false",
+  );
+  console.assert(
+    mover(lista, "z", 0) === false,
+    "mover id inexistente devolve false",
+  );
+  console.assert(
+    idsNaOrdem(lista) === "abc",
+    "mover inválido não altera a lista",
+  );
+}
