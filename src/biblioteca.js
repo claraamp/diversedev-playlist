@@ -15,3 +15,25 @@ const musicasMockadas = [
   { id: 3, titulo: "Dona de Mim", artista: "IZA", duracao: 180 },
   { id: 4, titulo: "Trem-Bala", artista: "Ana Vilela", duracao: 240 },
 ];
+
+// Cria a biblioteca a partir de uma lista de músicas.
+// porId é o Map (id -> música). naPlaylist é o Set com os ids que já entraram na playlist.
+function criarBiblioteca(musicas) {
+  const porId = new Map();
+
+  for (const musica of musicas) {
+    porId.set(musica.id, musica);
+  }
+
+  return { porId, naPlaylist: new Set() };
+}
+
+// Procura uma música pelo id. Devolve a música, ou undefined se não existir. Custo: O(1).
+function buscarMusica(biblioteca, id) {
+  return biblioteca.porId.get(id);
+}
+
+// Devolve todas as músicas em um array novo. Mexer nele não muda a biblioteca. Custo: O(n).
+function listarMusicas(biblioteca) {
+  return [...biblioteca.porId.values()];
+}
