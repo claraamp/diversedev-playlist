@@ -59,3 +59,24 @@ function desmarcarDaPlaylist(biblioteca, id) {
 function estaNaPlaylist(biblioteca, id) {
   return biblioteca.naPlaylist.has(id);
 }
+
+// Soma a duração (em segundos) de uma lista de músicas. FUNÇÃO RECURSIVA. Custo: O(n).
+// Ideia: duração total = duração da música atual + duração total do resto da lista.
+function duracaoTotal(musicas, indice = 0) {
+  // Caso base: passou do fim da lista, não sobrou nada para somar.
+  if (indice >= musicas.length) return 0;
+
+  // Caso recursivo: a música atual mais o total do resto (a partir do próximo índice).
+  return musicas[indice].duracao + duracaoTotal(musicas, indice + 1);
+}
+
+export {
+  musicasMockadas,
+  criarBiblioteca,
+  buscarMusica,
+  listarMusicas,
+  marcarNaPlaylist,
+  desmarcarDaPlaylist,
+  estaNaPlaylist,
+  duracaoTotal,
+};
