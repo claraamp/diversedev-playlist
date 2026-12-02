@@ -34,4 +34,26 @@ function enfileirar(fila, valor) {
   fila.tamanho++;
 }
 
+// Tira o primeiro da fila e devolve o valor dele.
+// Se a fila estiver vazia, devolve undefined. Custo: O(1).
+function desenfileirar(fila) {
+  if (estaVazia(fila)) return undefined;
+
+  const valor = fila.inicio.valor; // guarda o valor antes de soltar o nó
+  fila.inicio = fila.inicio.proxima; // o segundo vira o primeiro
+  fila.tamanho--;
+
+  if (fila.inicio === null) {
+    fila.fim = null; // esvaziou: mantém o estado coerente (sem ponteiro para um nó que já saiu)
+  }
+
+  return valor;
+}
+
+// Mostra quem é o próximo da fila sem tirar. Fila vazia devolve undefined.
+function espiar(fila) {
+  if (estaVazia(fila)) return undefined;
+  return fila.inicio.valor;
+}
+
 module.exports = { criarFila, estaVazia, tamanho, enfileirar, desenfileirar, espiar };
