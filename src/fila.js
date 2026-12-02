@@ -56,4 +56,4 @@ function espiar(fila) {
   return fila.inicio.valor;
 }
 
-module.exports = { criarFila, estaVazia, tamanho, enfileirar, desenfileirar, espiar };
+export { criarFila, estaVazia, tamanho, enfileirar, desenfileirar, espiar };
