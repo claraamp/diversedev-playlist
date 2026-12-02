@@ -37,3 +37,25 @@ function buscarMusica(biblioteca, id) {
 function listarMusicas(biblioteca) {
   return [...biblioteca.porId.values()];
 }
+
+// Marca que a música entrou na playlist.
+// Devolve true se marcou agora. Devolve false se a música não existe ou se já estava marcada.
+// Custo: O(1).
+function marcarNaPlaylist(biblioteca, id) {
+  if (!biblioteca.porId.has(id)) return false; // não existe na biblioteca
+  if (biblioteca.naPlaylist.has(id)) return false; // duplicata: já está na playlist
+
+  biblioteca.naPlaylist.add(id);
+  return true;
+}
+
+// Desmarca a música (ela saiu da playlist).
+// Devolve true se estava marcada, false se não estava. Custo: O(1).
+function desmarcarDaPlaylist(biblioteca, id) {
+  return biblioteca.naPlaylist.delete(id);
+}
+
+// Diz se a música já está na playlist. Custo: O(1).
+function estaNaPlaylist(biblioteca, id) {
+  return biblioteca.naPlaylist.has(id);
+}
