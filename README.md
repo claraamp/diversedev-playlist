@@ -21,12 +21,11 @@ Regras do enunciado (o histórico de commits é avaliado):
   (ex.: `Implementa remover tratando início, meio e fim da lista`).
 - Nada de um único commit grande no fim, nem um integrante subindo o código de outro.
 
-Ao criar o arquivo de testes da sua parte, adicione-o ao script `test` do `package.json`
-(ex.: `node tests/listaLigada.test.js && node tests/fila.test.js`).
-
 ### Fluxo com branches
 
 Ninguém commita direto na `main`. Cada parte é feita numa branch própria e entra por Pull Request.
+A única exceção foi a estrutura inicial do projeto (pastas e um arquivo por parte, só com o
+comentário do responsável), criada direto na `main` para todas partirem da mesma base.
 
 | Parte                             | Branch              |
 | --------------------------------- | ------------------- |
@@ -50,12 +49,15 @@ git push -u origin feat/minha-parte   # envia a branch
 
 ## Como rodar
 
-- Interface: abrir `index.html` com um servidor local (extensão Live Server do VS Code ou `npx serve`).
-- Testes: `npm test`. Se nada for impresso, todos passaram.
+`npm test` ou `node tests/listaLigada.test.js`.
+
+Ao criar o arquivo de testes da sua parte, inclua-o em `tests/index.html` e no script `test` do `package.json`.
 
 ## Descrição do sistema
 
-_O que o sistema faz e para quem._
+Sistema de playlist de músicas que roda no navegador. O usuário pode adicionar e remover músicas, reorganizar a ordem da playlist, avançar e voltar entre faixas e colocar músicas na fila "tocar em seguida", que passam na frente da ordem normal, como no Spotify.
+
+Foi pensado para quem quer montar e controlar uma sequência de músicas de forma simples. O objetivo principal do projeto é mostrar, na prática, como diferentes estruturas de dados resolvem cada parte do problema: a ordem da playlist, a fila de prioridade, o histórico de reprodução e a busca rápida por músicas.
 
 ## Estruturas usadas
 
@@ -84,11 +86,7 @@ _Qual função é recursiva e onde está._
 
 ## Registro de uso de IA
 
-Ferramenta: Claude (Anthropic). Sessão de planejamento conduzida por Clara em 01 e 02/12/2026.
-A IA **não** implementou nenhuma estrutura nem escreveu os testes: os corpos das funções e os
-`console.assert` ficam a cargo de cada responsável.
-
 | Onde                             | O que foi aceito                                                                                                                | O que foi rejeitado e por quê                                                                                                                      |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                   | —                                                                                                                                                  |
-| Estrutura inicial do repositório | Pastas, `package.json`, `.gitignore`, este README e o esqueleto da lista ligada (assinaturas e comentários, sem implementação). | Primeira versão com os arquivos de todas as partes: rejeitada para que cada integrante crie e commite os próprios arquivos, como pede o enunciado. |
+| Estrutura inicial do repositório | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes. | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado. |
