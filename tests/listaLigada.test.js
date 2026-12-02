@@ -138,3 +138,62 @@ function listaEstaConsistente(lista) {
     "buscarNo em lista vazia devolve null",
   );
 }
+
+// --- remover ---
+{
+  const lista1 = listaABC();
+  console.assert(
+    remover(lista1, "a") === musicaA,
+    "remover devolve a música removida",
+  );
+  console.assert(
+    idsNaOrdem(lista1) === "bc" && lista1.inicio.musica === musicaB,
+    "remover o primeiro",
+  );
+  console.assert(
+    listaEstaConsistente(lista1),
+    "consistente após remover o primeiro",
+  );
+
+  const lista2 = listaABC();
+  remover(lista2, "b");
+  console.assert(idsNaOrdem(lista2) === "ac", "remover o do meio");
+  console.assert(
+    listaEstaConsistente(lista2),
+    "consistente após remover o do meio",
+  );
+
+  const lista3 = listaABC();
+  remover(lista3, "c");
+  console.assert(
+    idsNaOrdem(lista3) === "ab" && lista3.fim.musica === musicaB,
+    "remover o último",
+  );
+  console.assert(
+    listaEstaConsistente(lista3),
+    "consistente após remover o último",
+  );
+
+  const lista4 = criarLista();
+  adicionar(lista4, musicaA);
+  remover(lista4, "a");
+  console.assert(
+    estaVazia(lista4) && listaEstaConsistente(lista4),
+    "remover o único esvazia a lista",
+  );
+
+  const lista5 = listaABC();
+  console.assert(
+    remover(lista5, "z") === null,
+    "remover id inexistente devolve null",
+  );
+  console.assert(
+    idsNaOrdem(lista5) === "abc" && lista5.tamanho === 3,
+    "remover inexistente não altera",
+  );
+
+  console.assert(
+    remover(criarLista(), "a") === null,
+    "remover de lista vazia devolve null",
+  );
+}

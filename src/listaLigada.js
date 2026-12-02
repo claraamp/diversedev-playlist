@@ -78,7 +78,12 @@ export function adicionar(lista, musica) {
  * @returns {object|null} a música removida, ou null se não encontrar
  */
 export function remover(lista, id) {
-  // TODO
+  const no = buscarNo(lista, id);
+  if (no === null) {
+    return null;
+  }
+  desligarNo(lista, no);
+  return no.musica;
 }
 
 /**
@@ -109,6 +114,27 @@ export function buscarNo(lista, id) {
     atual = atual.proxima;
   }
   return null;
+}
+
+/**
+ * Tira um nó da lista, religando os vizinhos, e deixa o nó solto.
+ */
+function desligarNo(lista, no) {
+  if (no.anterior !== null) {
+    no.anterior.proxima = no.proxima;
+  } else {
+    lista.inicio = no.proxima; // era o primeiro
+  }
+
+  if (no.proxima !== null) {
+    no.proxima.anterior = no.anterior;
+  } else {
+    lista.fim = no.anterior; // era o último
+  }
+
+  no.anterior = null;
+  no.proxima = null;
+  lista.tamanho--;
 }
 
 /**
