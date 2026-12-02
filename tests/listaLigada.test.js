@@ -42,6 +42,22 @@ function listaABC() {
   return lista;
 }
 
+function idsNaOrdem(lista) {
+  return paraArray(lista)
+    .map((m) => m.id)
+    .join("");
+}
+
+function idsDeTrasPraFrente(lista) {
+  let ids = "";
+  let atual = lista.fim;
+  while (atual !== null) {
+    ids += atual.musica.id;
+    atual = atual.anterior;
+  }
+  return ids;
+}
+
 // Confere as 4 regras da lista. Percorrer de trás pra frente pega ponteiro
 // `anterior` esquecido, que percorrer só pela frente não pega.
 function listaEstaConsistente(lista) {
@@ -80,4 +96,28 @@ function listaEstaConsistente(lista) {
   );
   console.assert(lista.tamanho === 0, "lista nova com tamanho 0");
   console.assert(estaVazia(lista) === true, "lista nova está vazia");
+}
+
+// --- adicionar e paraArray ---
+{
+  const lista = criarLista();
+  const no = adicionar(lista, musicaA);
+  console.assert(no.musica === musicaA, "adicionar devolve o nó criado");
+  console.assert(
+    lista.inicio === no && lista.fim === no,
+    "com 1 música, ela é início e fim",
+  );
+  console.assert(estaVazia(lista) === false, "lista com música não está vazia");
+  console.assert(listaEstaConsistente(lista), "lista com 1 música consistente");
+
+  const abc = listaABC();
+  console.assert(abc.tamanho === 3, "adicionar 3 músicas dá tamanho 3");
+  console.assert(idsNaOrdem(abc) === "abc", "adicionar mantém a ordem");
+  console.assert(abc.fim.musica === musicaC, "última adicionada é o fim");
+  console.assert(listaEstaConsistente(abc), "lista ABC consistente");
+
+  console.assert(
+    paraArray(criarLista()).length === 0,
+    "paraArray de lista vazia é []",
+  );
 }

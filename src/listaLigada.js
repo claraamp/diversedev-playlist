@@ -44,13 +44,30 @@ export function estaVazia(lista) {
 }
 
 /**
+ * Liga um nó solto no final da lista.
+ * Função interna, usada por adicionar e mover.
+ */
+function ligarNoFim(lista, no) {
+  if (estaVazia(lista)) {
+    lista.inicio = no;
+  } else {
+    no.anterior = lista.fim;
+    lista.fim.proxima = no;
+  }
+  lista.fim = no;
+  lista.tamanho++;
+}
+
+/**
  * Adiciona uma música no final da playlist.
  * @param {object} lista
  * @param {object} musica
  * @returns {object} o nó criado
  */
 export function adicionar(lista, musica) {
-  // TODO
+  const no = criarNo(musica);
+  ligarNoFim(lista, no);
+  return no;
 }
 
 /**
@@ -94,5 +111,11 @@ export function buscarNo(lista, id) {
  * @returns {object[]}
  */
 export function paraArray(lista) {
-  // TODO
+  const musicas = [];
+  let atual = lista.inicio;
+  while (atual !== null) {
+    musicas.push(atual.musica);
+    atual = atual.proxima;
+  }
+  return musicas;
 }
