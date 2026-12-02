@@ -121,3 +121,20 @@ function listaEstaConsistente(lista) {
     "paraArray de lista vazia é []",
   );
 }
+
+// --- buscarNo ---
+{
+  const lista = listaABC();
+  console.assert(
+    buscarNo(lista, "b").musica === musicaB,
+    "buscarNo encontra pelo id",
+  );
+  console.assert(
+    buscarNo(lista, "z") === null,
+    "buscarNo devolve null se não existe",
+  );
+  console.assert(
+    buscarNo(criarLista(), "a") === null,
+    "buscarNo em lista vazia devolve null",
+  );
+}

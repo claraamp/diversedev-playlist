@@ -101,7 +101,14 @@ export function mover(lista, id, novaPosicao) {
  * @returns {object|null} o nó, ou null
  */
 export function buscarNo(lista, id) {
-  // TODO
+  let atual = lista.inicio;
+  while (atual !== null) {
+    if (atual.musica.id === id) {
+      return atual;
+    }
+    atual = atual.proxima;
+  }
+  return null;
 }
 
 /**
