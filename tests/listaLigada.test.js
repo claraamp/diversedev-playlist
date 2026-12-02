@@ -1,13 +1,14 @@
 // Testes da lista ligada. Responsável: Clara
 
 import {
+  criarNo,
   criarLista,
+  estaVazia,
   adicionar,
   remover,
   mover,
   buscarNo,
   paraArray,
-  estaVazia,
 } from "../src/listaLigada.js";
 
 const musicaA = {
@@ -41,12 +42,42 @@ function listaABC() {
   return lista;
 }
 
-// Casos sugeridos (escrever os console.assert):
-// [ ] lista nova está vazia e tem tamanho 0
-// [ ] adicionar aumenta o tamanho e mantém a ordem (paraArray)
-// [ ] remover o primeiro, o do meio, o último e o único elemento
-// [ ] remover id inexistente devolve null e não altera a lista
-// [ ] mover para o início, para o fim e para o meio
-// [ ] mover para posição inválida devolve false
-// [ ] inicio e fim continuam corretos depois de remover/mover
-// [ ] buscarNo encontra pelo id e devolve null se não existir
+// Confere as 4 regras da lista. Percorrer de trás pra frente pega ponteiro
+// `anterior` esquecido, que percorrer só pela frente não pega.
+function listaEstaConsistente(lista) {
+  if (lista.tamanho === 0) {
+    return lista.inicio === null && lista.fim === null;
+  }
+  if (lista.inicio.anterior !== null || lista.fim.proxima !== null) {
+    return false;
+  }
+  let contagem = 0;
+  let atual = lista.inicio;
+  while (atual !== null) {
+    if (atual.proxima !== null && atual.proxima.anterior !== atual) {
+      return false;
+    }
+    contagem++;
+    atual = atual.proxima;
+  }
+  const inverso = idsDeTrasPraFrente(lista).split("").reverse().join("");
+  return contagem === lista.tamanho && inverso === idsNaOrdem(lista);
+}
+
+// --- criarNo, criarLista, estaVazia ---
+{
+  const no = criarNo(musicaA);
+  console.assert(no.musica === musicaA, "criarNo guarda a música");
+  console.assert(
+    no.anterior === null && no.proxima === null,
+    "criarNo nasce sem vizinhos",
+  );
+
+  const lista = criarLista();
+  console.assert(
+    lista.inicio === null && lista.fim === null,
+    "lista nova sem início e fim",
+  );
+  console.assert(lista.tamanho === 0, "lista nova com tamanho 0");
+  console.assert(estaVazia(lista) === true, "lista nova está vazia");
+}

@@ -1,6 +1,19 @@
 /**
- * Lista ligada da playlist (estrutura feita do zero, sem classes).
+ * Lista duplamente ligada da playlist (estrutura feita do zero, sem classes).
  * Responsável: Clara
+ *
+ * Guarda as músicas na ordem em que serão tocadas.
+ * Operações: adicionar, remover e mover uma música de posição.
+ * Testes em tests/listaLigada.test.js com console.assert.
+ *
+ * Formato de música: { id, titulo, artista, album, duracao }  (duracao em segundos)
+ * Formato do nó:     { musica, anterior, proxima }
+ *
+ * Regras que toda função que altera a lista mantém verdadeiras:
+ *   1. Lista vazia: inicio e fim são null e tamanho é 0.
+ *   2. inicio.anterior é null e fim.proxima é null.
+ *   3. Para todo nó n: se n.proxima existe, n.proxima.anterior === n.
+ *   4. tamanho é igual ao número de nós entre inicio e fim.
  */
 
 /**
@@ -9,7 +22,7 @@
  * @returns {{ musica: object, anterior: object|null, proxima: object|null }}
  */
 export function criarNo(musica) {
-  // TODO
+  return { musica, anterior: null, proxima: null };
 }
 
 /**
@@ -18,7 +31,16 @@ export function criarNo(musica) {
  * @returns {{ inicio: object|null, fim: object|null, tamanho: number }}
  */
 export function criarLista() {
-  // TODO
+  return { inicio: null, fim: null, tamanho: 0 };
+}
+
+/**
+ * Indica se a playlist está vazia.
+ * @param {object} lista
+ * @returns {boolean}
+ */
+export function estaVazia(lista) {
+  return lista.tamanho === 0;
 }
 
 /**
@@ -72,14 +94,5 @@ export function buscarNo(lista, id) {
  * @returns {object[]}
  */
 export function paraArray(lista) {
-  // TODO
-}
-
-/**
- * Indica se a playlist está vazia.
- * @param {object} lista
- * @returns {boolean}
- */
-export function estaVazia(lista) {
   // TODO
 }
