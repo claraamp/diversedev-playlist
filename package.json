@@ -1,0 +1,9 @@
+{
+  "name": "playlist-musicas",
+  "version": "1.0.0",
+  "description": "Projeto integrador Ada Tech: playlist de músicas com estruturas de dados",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/listaLigada.test.js"
+  }
+}
