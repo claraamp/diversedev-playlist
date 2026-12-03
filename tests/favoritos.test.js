@@ -12,16 +12,16 @@ import {
 const f = criarFavoritos();
 console.assert(totalFavoritos(f) === 0, "começa vazio");
 
-favoritar(f, "m1");
-favoritar(f, "m2");
-favoritar(f, "m1");
+console.assert(favoritar(f, "m1") === true, "favoritar devolve true quando entra");
+console.assert(favoritar(f, "m2") === true, "favoritar devolve true quando entra");
+console.assert(favoritar(f, "m1") === false, "favoritar repetido devolve false");
 console.assert(totalFavoritos(f) === 2, "não duplica");
 console.assert(ehFavorita(f, "m1") === true, "m1 é favorita");
 console.assert(ehFavorita(f, "m3") === false, "m3 não é favorita");
 
-desfavoritar(f, "m1");
+console.assert(desfavoritar(f, "m1") === true, "desfavoritar devolve true quando sai");
 console.assert(ehFavorita(f, "m1") === false, "m1 saiu");
-desfavoritar(f, "inexistente");
+console.assert(desfavoritar(f, "inexistente") === false, "desfavoritar inexistente devolve false");
 console.assert(totalFavoritos(f) === 1, "desfavoritar inexistente não muda nada");
 
 console.assert(alternarFavorito(f, "m5") === true, "alternar favorita");
@@ -36,5 +36,3 @@ const musicas = [
 ];
 const soFavoritas = filtrarFavoritas(f, musicas);
 console.assert(soFavoritas.length === 1 && soFavoritas[0].id === "m2", "filtra só as favoritas");
-
-console.log("favoritos: ok");
