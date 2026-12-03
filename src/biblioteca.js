@@ -10,10 +10,18 @@
 // Dados inventados (mock), no lugar da API TheAudioDB.
 // duracao está em segundos.
 const musicasMockadas = [
-  { id: 1, titulo: "Aquarela", artista: "Toquinho", duracao: 210 },
-  { id: 2, titulo: "Evidências", artista: "Chitãozinho e Xororó", duracao: 270 },
-  { id: 3, titulo: "Dona de Mim", artista: "IZA", duracao: 180 },
-  { id: 4, titulo: "Trem-Bala", artista: "Ana Vilela", duracao: 240 },
+  { id: "m01", titulo: "Apple featuring the japanese house", artista: "Charli xcx, The Japanese House", album: "Apple featuring the japanese house", duracao: 157 },
+  { id: "m02", titulo: "Some Things Never Seem To Fucking Work", artista: "Solange", album: "True", duracao: 297 },
+  { id: "m03", titulo: "Left Alone", artista: "Fiona Apple", album: "The Idler Wheel Is Wiser Than the Driver of the Screw", duracao: 290 },
+  { id: "m04", titulo: "On The Bound", artista: "Fiona Apple", album: "When The Pawn...", duracao: 322 },
+  { id: "m05", titulo: "Super Rich Kids", artista: "Frank Ocean, Earl Sweatshirt", album: "channel ORANGE", duracao: 304 },
+  { id: "m06", titulo: "Don’t Delete The Kisses", artista: "Wolf Alice", album: "Visions Of A Life", duracao: 275 },
+  { id: "m07", titulo: "Ni**as In Paris", artista: "JAY-Z, Kanye West", album: "Watch The Throne (Deluxe)", duracao: 219 },
+  { id: "m08", titulo: "Salt In The Wound", artista: "boygenius", album: "boygenius", duracao: 251 },
+  { id: "m09", titulo: "Pink Light", artista: "MUNA", album: "Saves The World", duracao: 251 },
+  { id: "m10", titulo: "The Wire", artista: "HAIM", album: "Days Are Gone (Deluxe Edition)", duracao: 245 },
+  { id: "m11", titulo: "Chanel", artista: "Frank Ocean", album: "Chanel", duracao: 210 },
+  { id: "m12", titulo: "What Was That", artista: "Lorde", album: "Virgin", duracao: 209 },
 ];
 
 // Cria a biblioteca a partir de uma lista de músicas.
