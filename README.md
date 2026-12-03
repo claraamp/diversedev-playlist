@@ -10,6 +10,7 @@ Projeto integrador do módulo Fundamentos de JavaScript (Ada Tech).
 | 2. Fila "tocar em seguida"                  | Roberta     | `src/fila.js`                   |
 | 3. Player (próxima e voltar)                | Sabinnie    | `src/player.js`                 |
 | 4. Biblioteca, recursão e arquivo principal | Mirely      | `src/biblioteca.js`, `index.js` |
+| 5. Favoritos (músicas favoritas)            | Lívia       | `src/favoritos.js`, `favoritos.test.js` |
 
 ## Como trabalhamos no repositório
 
@@ -33,6 +34,7 @@ comentário do responsável), criada direto na `main` para todas partirem da mes
 | 2. Fila                           | `feat/fila`         |
 | 3. Player                         | `feat/player`       |
 | 4. Biblioteca e arquivo principal | `feat/biblioteca`   |
+| 5. Favoritos                      | `feat/favoritos`    |
 
 ```bash
 git switch main && git pull           # parte da main atualizada
@@ -67,18 +69,25 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 - **Fila (tocar em seguida):** _Pessoa 2_
 - **Pilha (histórico do voltar):** _Pessoa 3_
 - **Map e Set (biblioteca):** _Pessoa 4_
+- **Set (favoritos):** _Pessoa 5_
 
 ## Alternativas consideradas
 
 _Que outras estruturas poderiam resolver e por que não foram usadas._
 
 - Dados mockados em vez da API TheAudioDB: _justificar_
+- Array de ids em vez de Set nos favoritos: `includes` seria O(n) e a checagem de duplicata teria que ser feita na mão.
+- Guardar a música inteira nos favoritos: duplicaria os dados que já estão na biblioteca.
 
 ## Complexidade
 
 | Operação | Big O | Observação |
 | -------- | ----- | ---------- |
-|          |       |            |
+| `favoritar`, `desfavoritar`, `alternarFavorito` | O(1) | `add`, `delete` e `has` do Set não dependem do tamanho |
+| `ehFavorita`                                    | O(1) | `has` do Set                                            |
+| `totalFavoritos`                                | O(1) | `size` do Set                                           |
+| `listarFavoritos`                               | O(n) | copia todos os ids para um array                        |
+| `filtrarFavoritas`                              | O(n) | percorre o array uma vez; cada conferência é O(1)       |
 
 ## Recursão
 
