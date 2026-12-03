@@ -4,12 +4,13 @@ Projeto integrador do módulo Fundamentos de JavaScript (Ada Tech).
 
 ## Integrantes
 
-| Parte                                       | Responsável | Arquivo                         |
-| ------------------------------------------- | ----------- | ------------------------------- |
-| 1. Playlist (lista ligada)                  | Clara       | `src/listaLigada.js`            |
-| 2. Fila "tocar em seguida"                  | Roberta     | `src/fila.js`                   |
-| 3. Player (próxima e voltar)                | Sabinnie    | `src/player.js`                 |
-| 4. Biblioteca, recursão e arquivo principal | Mirely      | `src/biblioteca.js`, `index.js` |
+| Parte                        | Responsável | Arquivo                                              |
+| ---------------------------- | ----------- | ---------------------------------------------------- |
+| 1. Playlist (lista ligada)   | Clara       | `src/listaLigada.js`                                 |
+| 2. Fila "tocar em seguida"   | Roberta     | `src/fila.js`                                        |
+| 3. Player (próxima e voltar) | Sabinnie    | `src/player.js`                                      |
+| 4. Biblioteca e recursão     | Mirely      | `src/biblioteca.js`                                  |
+| 5. Interface                 | Clara       | `index.html`, `style.css`, `index.js`, `favicon.svg` |
 
 ## Como trabalhamos no repositório
 
@@ -33,6 +34,7 @@ comentário do responsável), criada direto na `main` para todas partirem da mes
 | 2. Fila                           | `feat/fila`         |
 | 3. Player                         | `feat/player`       |
 | 4. Biblioteca e arquivo principal | `feat/biblioteca`   |
+| 5. Interface                      | `feat/interface`    |
 
 ```bash
 git switch main && git pull           # parte da main atualizada
@@ -91,7 +93,8 @@ _Qual função é recursiva e onde está._
 
 ## Registro de uso de IA
 
-| Onde                             | O que foi aceito                                                                                                                                                | O que foi rejeitado e por quê                                                                                              |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                                                   | —                                                                                                                          |
-| Estrutura inicial do repositório | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes. | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado. |
+| Onde                             | O que foi aceito                                                                                                                                                                                                                                                                                                                                                                             | O que foi rejeitado e por quê                                                                                                                                                                                                            |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                                                                                                                                                                                                                                                                                | —                                                                                                                                                                                                                                        |
+| Estrutura inicial do repositório | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes.                                                                                                                                                                                                                              | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado.                                                                                                               |
+| Design da interface (Clara)      | Rascunho interativo da tela feito pela IA num canvas, a partir dos requisitos do projeto: quatro áreas (biblioteca, playlist, tocando agora e a seguir), paleta do grupo (`#00105B`, `#6061B6`, `#C9B5E0`, `#FCF9EC`), fontes DM Sans (títulos) e Inter (texto) e as 12 músicas escolhidas por Clara. Dois tons de apoio (branco e `#4A5280`) acrescentados pela IA para garantir contraste. | Primeira versão com tema escuro e fonte Space Grotesk: trocadas pela paleta do grupo e por DM Sans. Capas dos álbuns: deixadas de fora por direitos autorais. React: exige build, não é cobrado no módulo e nem todas do grupo conhecem. |
