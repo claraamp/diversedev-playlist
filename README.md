@@ -10,6 +10,7 @@ Projeto integrador do módulo Fundamentos de JavaScript (Ada Tech).
 | 2. Fila "tocar em seguida"                  | Roberta     | `src/fila.js`                   |
 | 3. Player (próxima e voltar)                | Sabinnie    | `src/player.js`                 |
 | 4. Biblioteca, recursão e arquivo principal | Mirely      | `src/biblioteca.js`, `index.js` |
+| 5. Favoritos (músicas favoritas)            | Lívia       | `src/favoritos.js`, `favoritos.test.js` |
 
 ## Como trabalhamos no repositório
 
@@ -33,6 +34,7 @@ comentário do responsável), criada direto na `main` para todas partirem da mes
 | 2. Fila                           | `feat/fila`         |
 | 3. Player                         | `feat/player`       |
 | 4. Biblioteca e arquivo principal | `feat/biblioteca`   |
+| 5. Favoritos                      | `feat/favoritos`    |
 
 ```bash
 git switch main && git pull           # parte da main atualizada
@@ -67,6 +69,7 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 - **Fila (tocar em seguida):** _Pessoa 2_
 - **Pilha (histórico do voltar):** _Pessoa 3_
 - **Map e Set (biblioteca):** _Pessoa 4_
+- **Set (favoritos):** _Pessoa 5_
 
 ## Alternativas consideradas
 
@@ -74,6 +77,8 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 - **Lista simplesmente ligada:** para remover um nó seria preciso percorrer a lista até o anterior dele. Na lista dupla o nó já conhece os dois vizinhos, e desligá-lo é O(1).
 
 - Dados mockados em vez da API TheAudioDB: _justificar_
+- Array de ids em vez de Set nos favoritos: `includes` seria O(n) e a checagem de duplicata teria que ser feita na mão.
+- Guardar a música inteira nos favoritos: duplicaria os dados que já estão na biblioteca.
 
 ## Complexidade
 
@@ -84,6 +89,13 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 | Remover música (lista)          | O(n)  | Busca O(n); desligar o nó é O(1)                |
 | Mover música de posição (lista) | O(n)  | Busca e caminhada até a posição; religar é O(1) |
 | Converter a playlist em array   | O(n)  | Usado pela interface e para buscar/ordenar      |
+| Favoritar música (favoritos)    | O(1)  | `has` e `add` do Set                            |
+| Desfavoritar música (favoritos) | O(1)  | `delete` do Set                                 |
+| Alternar favorito (favoritos)   | O(1)  | `has` e `add`/`delete` do Set                   |
+| Checar se é favorita (favoritos)| O(1)  | `has` do Set                                    |
+| Contar favoritas (favoritos)    | O(1)  | `size` do Set                                   |
+| Listar ids favoritos (favoritos)| O(n)  | Copia os ids do Set para um array               |
+| Filtrar favoritas de um array   | O(n)  | Percorre o array uma vez; conferir cada id é O(1) |
 
 ## Recursão
 
