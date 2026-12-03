@@ -208,6 +208,7 @@ button:focus-visible {
 }
 
 .linha-posicao {
+  flex: none;
   width: 24px;
   text-align: right;
   color: var(--texto-secundario);
@@ -221,6 +222,7 @@ button:focus-visible {
 }
 
 .linha-duracao {
+  flex: none;
   color: var(--texto-secundario);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
