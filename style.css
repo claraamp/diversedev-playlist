@@ -355,6 +355,12 @@ button:focus-visible {
   font-weight: 600;
 }
 
+/* Coraçãozinho ao lado das favoritas na playlist. */
+.icone-favorita {
+  flex: none;
+  fill: var(--roxo);
+}
+
 /* ---------- Telas estreitas (celular) ---------- */
 
 /* Na playlist, os botões descem para uma segunda linha para o título caber. */

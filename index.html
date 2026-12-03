@@ -38,7 +38,7 @@
           </div>
 
           <p id="biblioteca-vazia" class="estado-vazio" hidden>
-            Nenhuma favorita ainda. Toque no coração de uma música.
+            Nenhuma favorita ainda. Toque no coração para favoritar.
           </p>
           <ul id="lista-biblioteca" class="lista"></ul>
         </section>
@@ -235,6 +235,19 @@
           <span class="linha-titulo" data-campo="titulo"></span>
           <span class="linha-detalhe" data-campo="detalhe"></span>
         </div>
+        <svg
+          class="icone-favorita"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          role="img"
+          aria-label="Favorita"
+          hidden
+        >
+          <path
+            d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+          />
+        </svg>
         <span class="linha-duracao" data-campo="duracao"></span>
         <button
           type="button"

@@ -16,6 +16,13 @@ import {
   estaVazia as filaEstaVazia,
   tamanho as tamanhoFila,
 } from "./src/fila.js";
+import {
+  criarFavoritos,
+  alternarFavorito,
+  ehFavorita,
+  totalFavoritos,
+  filtrarFavoritas,
+} from "./src/favoritos.js";
 
 // TEMPORÁRIO: músicas de teste até o PR #3 (biblioteca) entrar na main.
 // Depois, trocar pelo import de musicasMockadas de ./src/biblioteca.js.
@@ -68,6 +75,10 @@ for (const musica of musicasTemporarias.slice(0, 3)) {
 // Fila "tocar em seguida" (Roberta).
 const fila = criarFila();
 
+// Favoritos (Lívia) e o filtro da biblioteca: "todas" ou "favoritas".
+const favoritos = criarFavoritos();
+let filtro = "todas";
+
 // Id da música tocando. Quem muda isso é o player (Sabinnie), no passo 7.
 let idTocando = null;
 
@@ -76,6 +87,10 @@ let idTocando = null;
 const elementos = {
   resumo: document.getElementById("resumo"),
   listaBiblioteca: document.getElementById("lista-biblioteca"),
+  bibliotecaVazia: document.getElementById("biblioteca-vazia"),
+  filtroTodas: document.getElementById("filtro-todas"),
+  filtroFavoritas: document.getElementById("filtro-favoritas"),
+  qtdFavoritas: document.getElementById("qtd-favoritas"),
   listaPlaylist: document.getElementById("lista-playlist"),
   playlistVazia: document.getElementById("playlist-vazia"),
   listaFila: document.getElementById("lista-fila"),
@@ -119,14 +134,16 @@ function estaNaPlaylist(id) {
 }
 
 // Devolve o foco ao mesmo botão da mesma música depois de redesenhar a tela,
-// para quem usa teclado não se perder.
+// para quem usa teclado não se perder. Devolve false se o botão não existe mais.
 function devolverFoco(lista, id, acao) {
   const botao = lista.querySelector(
     `li[data-id="${id}"] [data-acao="${acao}"]`,
   );
   if (botao && !botao.disabled) {
     botao.focus();
+    return true;
   }
+  return false;
 }
 
 // ---------- Desenho da tela ----------
@@ -134,7 +151,12 @@ function devolverFoco(lista, id, acao) {
 function renderizarBiblioteca() {
   elementos.listaBiblioteca.replaceChildren();
 
-  for (const musica of musicasTemporarias) {
+  const soFavoritas = filtro === "favoritas";
+  const visiveis = soFavoritas
+    ? filtrarFavoritas(favoritos, musicasTemporarias)
+    : musicasTemporarias;
+
+  for (const musica of visiveis) {
     const linha = criarLinha("modelo-biblioteca", {
       titulo: musica.titulo,
       detalhe: `${musica.artista} · ${formatarTempo(musica.duracao)}`,
@@ -153,11 +175,21 @@ function renderizarBiblioteca() {
     );
     botaoAdicionar.disabled = estaNaPlaylist(musica.id);
 
-    // Coração escondido até os favoritos (PR #4) entrarem.
-    linha.querySelector('[data-acao="favoritar"]').hidden = true;
+    const coracao = linha.querySelector('[data-acao="favoritar"]');
+    coracao.setAttribute("aria-label", `Favoritar ${musica.titulo}`);
+    coracao.setAttribute(
+      "aria-pressed",
+      String(ehFavorita(favoritos, musica.id)),
+    );
 
     elementos.listaBiblioteca.append(linha);
   }
+
+  // Filtro: o botão ativo fica marcado com aria-pressed (o CSS pinta ele).
+  elementos.filtroTodas.setAttribute("aria-pressed", String(!soFavoritas));
+  elementos.filtroFavoritas.setAttribute("aria-pressed", String(soFavoritas));
+  elementos.qtdFavoritas.textContent = totalFavoritos(favoritos);
+  elementos.bibliotecaVazia.hidden = !(soFavoritas && visiveis.length === 0);
 }
 
 function renderizarPlaylist() {
@@ -185,6 +217,12 @@ function renderizarPlaylist() {
     if (musica.id === idTocando) {
       linha.classList.add("tocando");
     }
+
+    // Coraçãozinho ao lado das favoritas. É um <svg>, então usa toggleAttribute
+    // (a propriedade .hidden não existe em elementos SVG).
+    linha
+      .querySelector(".icone-favorita")
+      .toggleAttribute("hidden", !ehFavorita(favoritos, musica.id));
 
     elementos.listaPlaylist.append(linha);
   });
@@ -231,10 +269,26 @@ elementos.listaBiblioteca.addEventListener("click", (evento) => {
     adicionar(playlist, musica);
   } else if (acao === "em-seguida") {
     enfileirar(fila, musica);
+  } else if (acao === "favoritar") {
+    alternarFavorito(favoritos, id);
   }
 
   renderizar();
-  devolverFoco(elementos.listaBiblioteca, id, acao);
+
+  // No filtro "Favoritas", desfavoritar tira a linha da tela: o foco vai para o filtro.
+  if (!devolverFoco(elementos.listaBiblioteca, id, acao)) {
+    elementos.filtroFavoritas.focus();
+  }
+});
+
+// Filtro Todas / Favoritas.
+elementos.filtroTodas.addEventListener("click", () => {
+  filtro = "todas";
+  renderizar();
+});
+elementos.filtroFavoritas.addEventListener("click", () => {
+  filtro = "favoritas";
+  renderizar();
 });
 
 // Playlist: um único ouvinte na lista inteira descobre qual botão e qual música foram clicados.
