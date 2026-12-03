@@ -1,4 +1,4 @@
-// Responsável: <seu nome> — Pilha (histórico de reprodução)
+// Responsável: Sabinnie — Pilha (histórico de reprodução)
 // Estilo do repositório: funções livres que recebem a estrutura como 1º argumento, sem classes.
 // Nó: { valor, abaixo }. A pilha guarda só o ponteiro `topo`.
 

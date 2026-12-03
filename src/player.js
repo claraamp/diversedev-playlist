@@ -1,4 +1,4 @@
-// Responsável: <seu nome> — Player (próxima / voltar)
+// Responsável: Sabinnie — Player (próxima / voltar)
 //
 // Estruturas usadas (todas em funções livres, sem classes):
 //   lista:     lista ligada com `inicio`; nós { musica, proxima, anterior }
@@ -56,12 +56,14 @@ export function voltar(player) {
 
 // CHAME ANTES de tirar o nó da lista. Evita o cursor ficar preso num nó solto
 // (senão `proxima` devolveria null para sempre).
+// Guarda o vizinho de trás AGORA: a `remover` da lista zera `no.anterior` do nó removido.
 export function aoRemover(player, no) {
   no.removido = true; // marca para o histórico não restaurar um nó solto
-  if (player.cursor === no) player.cursor = no.anterior ?? null; // null => recomeça pelo `inicio`
+  no.recuo = no.anterior ?? null; // para onde voltar depois que `anterior` for zerado
+  if (player.cursor === no) player.cursor = no.recuo; // null => recomeça pelo `inicio`
 }
 
 function recuarSeRemovido(no) {
-  while (no && no.removido) no = no.anterior ?? null;
+  while (no && no.removido) no = no.recuo;
   return no;
 }
