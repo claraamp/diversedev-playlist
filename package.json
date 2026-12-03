@@ -4,6 +4,6 @@
   "description": "Projeto integrador Ada Tech: playlist de músicas com estruturas de dados",
   "type": "module",
   "scripts": {
-    "test": "node tests/listaLigada.test.js"
+    "test": "node tests/listaLigada.test.js && node tests/favoritos.test.js"
   }
 }
