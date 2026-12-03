@@ -9,6 +9,13 @@ import {
   paraArray,
   estaVazia,
 } from "./src/listaLigada.js";
+import {
+  criarFila,
+  enfileirar,
+  paraArray as filaParaArray,
+  estaVazia as filaEstaVazia,
+  tamanho as tamanhoFila,
+} from "./src/fila.js";
 
 // TEMPORÁRIO: músicas de teste até o PR #3 (biblioteca) entrar na main.
 // Depois, trocar pelo import de musicasMockadas de ./src/biblioteca.js.
@@ -34,14 +41,32 @@ const musicasTemporarias = [
     album: "channel ORANGE",
     duracao: 304,
   },
+  {
+    id: "m09",
+    titulo: "Pink Light",
+    artista: "MUNA",
+    album: "Saves The World",
+    duracao: 251,
+  },
+  {
+    id: "m11",
+    titulo: "Chanel",
+    artista: "Frank Ocean",
+    album: "Chanel",
+    duracao: 210,
+  },
 ];
 
 // ---------- Estado ----------
 
+// Playlist começa com 3 das 5 músicas, para o botão + ter o que adicionar.
 const playlist = criarLista();
-for (const musica of musicasTemporarias) {
+for (const musica of musicasTemporarias.slice(0, 3)) {
   adicionar(playlist, musica);
 }
+
+// Fila "tocar em seguida" (Roberta).
+const fila = criarFila();
 
 // Id da música tocando. Quem muda isso é o player (Sabinnie), no passo 7.
 let idTocando = null;
@@ -50,8 +75,11 @@ let idTocando = null;
 
 const elementos = {
   resumo: document.getElementById("resumo"),
+  listaBiblioteca: document.getElementById("lista-biblioteca"),
   listaPlaylist: document.getElementById("lista-playlist"),
   playlistVazia: document.getElementById("playlist-vazia"),
+  listaFila: document.getElementById("lista-fila"),
+  filaVazia: document.getElementById("fila-vazia"),
 };
 
 // ---------- Funções auxiliares ----------
@@ -73,7 +101,64 @@ function criarLinha(idModelo, campos) {
   return linha;
 }
 
+// "1 música" / "3 músicas"
+function plural(n, singular, plural) {
+  return `${n} ${n === 1 ? singular : plural}`;
+}
+
+// Acha a música da biblioteca pelo id.
+// TEMPORÁRIO: com o PR #3, vira a busca O(1) no Map da biblioteca (Mirely).
+function musicaPorId(id) {
+  return musicasTemporarias.find((musica) => musica.id === id);
+}
+
+// Diz se a música já está na playlist.
+// TEMPORÁRIO: com o PR #3, vira a checagem O(1) no Set da biblioteca (Mirely).
+function estaNaPlaylist(id) {
+  return paraArray(playlist).some((musica) => musica.id === id);
+}
+
+// Devolve o foco ao mesmo botão da mesma música depois de redesenhar a tela,
+// para quem usa teclado não se perder.
+function devolverFoco(lista, id, acao) {
+  const botao = lista.querySelector(
+    `li[data-id="${id}"] [data-acao="${acao}"]`,
+  );
+  if (botao && !botao.disabled) {
+    botao.focus();
+  }
+}
+
 // ---------- Desenho da tela ----------
+
+function renderizarBiblioteca() {
+  elementos.listaBiblioteca.replaceChildren();
+
+  for (const musica of musicasTemporarias) {
+    const linha = criarLinha("modelo-biblioteca", {
+      titulo: musica.titulo,
+      detalhe: `${musica.artista} · ${formatarTempo(musica.duracao)}`,
+    });
+    linha.dataset.id = musica.id;
+
+    const botaoAdicionar = linha.querySelector('[data-acao="adicionar"]');
+    const botaoEmSeguida = linha.querySelector('[data-acao="em-seguida"]');
+    botaoAdicionar.setAttribute(
+      "aria-label",
+      `Adicionar ${musica.titulo} à playlist`,
+    );
+    botaoEmSeguida.setAttribute(
+      "aria-label",
+      `Tocar ${musica.titulo} em seguida`,
+    );
+    botaoAdicionar.disabled = estaNaPlaylist(musica.id);
+
+    // Coração escondido até os favoritos (PR #4) entrarem.
+    linha.querySelector('[data-acao="favoritar"]').hidden = true;
+
+    elementos.listaBiblioteca.append(linha);
+  }
+}
 
 function renderizarPlaylist() {
   const musicas = paraArray(playlist);
@@ -107,16 +192,52 @@ function renderizarPlaylist() {
   elementos.playlistVazia.hidden = !estaVazia(playlist);
 }
 
+// Seção "A seguir": mostra a fila sem tirar ninguém dela (paraArray da Roberta).
+function renderizarFila() {
+  elementos.listaFila.replaceChildren();
+
+  filaParaArray(fila).forEach((musica, indice) => {
+    const linha = criarLinha("modelo-fila", {
+      posicao: indice + 1,
+      titulo: musica.titulo,
+      detalhe: musica.artista,
+    });
+    elementos.listaFila.append(linha);
+  });
+
+  elementos.filaVazia.hidden = !filaEstaVazia(fila);
+}
+
 function renderizar() {
+  renderizarBiblioteca();
   renderizarPlaylist();
-  const n = playlist.tamanho;
-  elementos.resumo.textContent = `${n} ${n === 1 ? "música" : "músicas"} na playlist`;
+  renderizarFila();
+  elementos.resumo.textContent = `${plural(playlist.tamanho, "música", "músicas")} na playlist · ${tamanhoFila(fila)} na fila`;
   // Duração total: entra com a função recursiva da biblioteca (PR #3).
 }
 
 // ---------- Ações dos botões ----------
 
-// Um único ouvinte na lista inteira: descobre qual botão e qual música foram clicados.
+// Biblioteca: adicionar à playlist ou tocar em seguida.
+elementos.listaBiblioteca.addEventListener("click", (evento) => {
+  const botao = evento.target.closest("button[data-acao]");
+  if (!botao) return;
+
+  const acao = botao.dataset.acao;
+  const id = botao.closest("li").dataset.id;
+  const musica = musicaPorId(id);
+
+  if (acao === "adicionar" && !estaNaPlaylist(id)) {
+    adicionar(playlist, musica);
+  } else if (acao === "em-seguida") {
+    enfileirar(fila, musica);
+  }
+
+  renderizar();
+  devolverFoco(elementos.listaBiblioteca, id, acao);
+});
+
+// Playlist: um único ouvinte na lista inteira descobre qual botão e qual música foram clicados.
 elementos.listaPlaylist.addEventListener("click", (evento) => {
   const botao = evento.target.closest("button[data-acao]");
   if (!botao) return;
@@ -134,15 +255,7 @@ elementos.listaPlaylist.addEventListener("click", (evento) => {
   }
 
   renderizar();
-
-  // Redesenhar apaga os botões antigos; devolve o foco ao mesmo botão da mesma
-  // música para quem usa teclado não se perder.
-  const mesmoBotao = elementos.listaPlaylist.querySelector(
-    `li[data-id="${id}"] [data-acao="${acao}"]`,
-  );
-  if (mesmoBotao && !mesmoBotao.disabled) {
-    mesmoBotao.focus();
-  }
+  devolverFoco(elementos.listaPlaylist, id, acao);
 });
 
 renderizar();
