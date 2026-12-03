@@ -6,12 +6,12 @@ import {
   adicionar,
   remover,
   mover,
+  buscarNo,
   paraArray,
   estaVazia,
 } from "./src/listaLigada.js";
 import {
   criarFila,
-  enfileirar,
   paraArray as filaParaArray,
   estaVazia as filaEstaVazia,
   tamanho as tamanhoFila,
@@ -33,6 +33,14 @@ import {
   estaNaPlaylist,
   duracaoTotal,
 } from "./src/biblioteca.js";
+import {
+  criarPlayer,
+  tocarEmSeguida,
+  proxima,
+  voltar,
+  aoRemover,
+} from "./src/player.js";
+import { estaVazia as historicoVazio } from "./src/pilha.js";
 
 // ---------- Estado ----------
 
@@ -52,8 +60,11 @@ const fila = criarFila();
 const favoritos = criarFavoritos();
 let filtro = "todas";
 
-// Id da música tocando. Quem muda isso é o player (Sabinnie), no passo 7.
-let idTocando = null;
+// Player (Sabinnie): usa a mesma playlist e a mesma fila, e guarda o histórico numa pilha.
+const player = criarPlayer(playlist, fila);
+
+// Mensagem curta no "Tocando agora" (ex.: fim da playlist).
+let aviso = "";
 
 // ---------- Elementos da tela ----------
 
@@ -67,6 +78,11 @@ const elementos = {
   listaPlaylist: document.getElementById("lista-playlist"),
   playlistVazia: document.getElementById("playlist-vazia"),
   duracaoTotal: document.getElementById("duracao-total"),
+  musicaAtual: document.getElementById("musica-atual"),
+  nadaTocando: document.getElementById("nada-tocando"),
+  btnVoltar: document.getElementById("btn-voltar"),
+  btnProxima: document.getElementById("btn-proxima"),
+  btnFavoritarAtual: document.getElementById("btn-favoritar-atual"),
   listaFila: document.getElementById("lista-fila"),
   filaVazia: document.getElementById("fila-vazia"),
 };
@@ -104,10 +120,19 @@ function adicionarNaPlaylist(id) {
 }
 
 // Tira da playlist e libera o id no Set, para a música poder ser adicionada de novo.
+// Antes de remover, avisa o player (aoRemover): se o nó removido for onde a
+// reprodução parou, o player recua para o vizinho e não trava.
 function removerDaPlaylist(id) {
-  if (remover(playlist, id) !== null) {
-    desmarcarDaPlaylist(biblioteca, id);
-  }
+  const no = buscarNo(playlist, id);
+  if (no === null) return;
+  aoRemover(player, no);
+  remover(playlist, id);
+  desmarcarDaPlaylist(biblioteca, id);
+}
+
+// Id da música tocando agora, ou null.
+function idTocando() {
+  return player.atual ? player.atual.id : null;
 }
 
 // Devolve o foco ao mesmo botão da mesma música depois de redesenhar a tela,
@@ -190,7 +215,7 @@ function renderizarPlaylist() {
     subir.disabled = indice === 0;
     descer.disabled = indice === musicas.length - 1;
 
-    if (musica.id === idTocando) {
+    if (musica.id === idTocando()) {
       linha.classList.add("tocando");
     }
 
@@ -222,10 +247,53 @@ function renderizarFila() {
   elementos.filaVazia.hidden = !filaEstaVazia(fila);
 }
 
+// Bloco "Tocando agora" e os botões Voltar/Próxima.
+function renderizarPlayer() {
+  const atual = player.atual;
+
+  if (atual) {
+    const titulo = document.createElement("div");
+    titulo.className = "atual-titulo";
+    titulo.textContent = atual.titulo;
+
+    const artista = document.createElement("div");
+    artista.textContent = atual.artista;
+
+    const detalhe = document.createElement("div");
+    detalhe.className = "atual-detalhe";
+    detalhe.textContent = `${atual.album} · ${formatarTempo(atual.duracao)}`;
+
+    elementos.musicaAtual.replaceChildren(titulo, artista, detalhe);
+  } else {
+    elementos.musicaAtual.replaceChildren(elementos.nadaTocando);
+  }
+
+  if (aviso) {
+    const linhaAviso = document.createElement("div");
+    linhaAviso.className = "atual-detalhe";
+    linhaAviso.textContent = aviso;
+    elementos.musicaAtual.append(linhaAviso);
+  }
+
+  // Coração da música atual.
+  elementos.btnFavoritarAtual.hidden = !atual;
+  if (atual) {
+    elementos.btnFavoritarAtual.setAttribute(
+      "aria-pressed",
+      String(ehFavorita(favoritos, atual.id)),
+    );
+  }
+
+  // Voltar só funciona se há histórico; Próxima, se há algo na playlist ou na fila.
+  elementos.btnVoltar.disabled = historicoVazio(player.historico);
+  elementos.btnProxima.disabled = estaVazia(playlist) && filaEstaVazia(fila);
+}
+
 function renderizar() {
   renderizarBiblioteca();
   renderizarPlaylist();
   renderizarFila();
+  renderizarPlayer();
   elementos.resumo.textContent = `${plural(playlist.tamanho, "música", "músicas")} na playlist · ${tamanhoFila(fila)} na fila`;
   // Duração total com a função recursiva da biblioteca (Mirely).
   elementos.duracaoTotal.textContent = `Duração total ${formatarTempo(duracaoTotal(paraArray(playlist)))}`;
@@ -243,7 +311,7 @@ elementos.listaBiblioteca.addEventListener("click", (evento) => {
   if (acao === "adicionar") {
     adicionarNaPlaylist(id);
   } else if (acao === "em-seguida") {
-    enfileirar(fila, buscarMusica(biblioteca, id));
+    tocarEmSeguida(player, buscarMusica(biblioteca, id));
   } else if (acao === "favoritar") {
     alternarFavorito(favoritos, id);
   }
@@ -285,6 +353,26 @@ elementos.listaPlaylist.addEventListener("click", (evento) => {
 
   renderizar();
   devolverFoco(elementos.listaPlaylist, id, acao);
+});
+
+// Player: próxima, voltar e favoritar a música atual.
+elementos.btnProxima.addEventListener("click", () => {
+  // proxima devolve null no fim da playlist, sem mudar o que está tocando.
+  aviso = proxima(player) === null ? "Fim da playlist." : "";
+  renderizar();
+});
+
+elementos.btnVoltar.addEventListener("click", () => {
+  aviso = "";
+  voltar(player);
+  renderizar();
+});
+
+elementos.btnFavoritarAtual.addEventListener("click", () => {
+  if (player.atual) {
+    alternarFavorito(favoritos, player.atual.id);
+    renderizar();
+  }
 });
 
 renderizar();
