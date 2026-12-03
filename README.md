@@ -68,7 +68,7 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 - **Lista duplamente ligada (playlist):** feita do zero com funções e objetos, sem classes (`src/listaLigada.js`). Guarda as músicas na ordem em que serão tocadas. Cada nó aponta para o anterior e o próximo, então remover e mover só religam ponteiros, sem deslocar os outros elementos como aconteceria num array. A lista guarda `inicio`, `fim` e `tamanho`; o ponteiro `fim` deixa a adição no final em O(1).
 - **Fila (tocar em seguida):** _Pessoa 2_
 - **Pilha (histórico do voltar):** _Pessoa 3_
-- **Map e Set (biblioteca):** _Pessoa 4_
+- **Map e Set (biblioteca):** implementados em `src/biblioteca.js`. O `Map` (`porId`) guarda cada música usando o `id` como chave para encontrar qualquer faixa direto pelo código em O(1), sem percorrer a lista inteira. O `Set` (`naPlaylist`) guarda apenas os `id`s das músicas que já entraram na playlist, bloqueando duplicatas e checando se a faixa já foi adicionada também em O(1).
 - **Set (favoritos):** _Pessoa 5_
 
 ## Alternativas consideradas
@@ -76,7 +76,8 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 - **Array para a playlist:** remover ou mover uma música do meio exige deslocar todos os elementos seguintes (`splice` é O(n) em deslocamentos). Na lista ligada, a operação é só religar ponteiros.
 - **Lista simplesmente ligada:** para remover um nó seria preciso percorrer a lista até o anterior dele. Na lista dupla o nó já conhece os dois vizinhos, e desligá-lo é O(1).
 
-- Dados mockados em vez da API TheAudioDB: _justificar_
+- **Dados mockados em vez da API TheAudioDB:** usamos uma lista fixa de 12 músicas em `src/biblioteca.js` para o projeto funcionar offline, rodar testes rápidos no terminal sem depender de rede ou limite de requisições e manter os mesmos `id`s em todos os módulos.
+- **Array para buscar músicas na biblioteca:** procurar por `id` usando `find` num array exigiria percorrer música por música (O(n)), enquanto o `Map` vai direto na chave em O(1).
 - Array de ids em vez de Set nos favoritos: `includes` seria O(n) e a checagem de duplicata teria que ser feita na mão.
 - Guardar a música inteira nos favoritos: duplicaria os dados que já estão na biblioteca.
 
@@ -96,10 +97,18 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 | Contar favoritas (favoritos)    | O(1)  | `size` do Set                                   |
 | Listar ids favoritos (favoritos)| O(n)  | Copia os ids do Set para um array               |
 | Filtrar favoritas de um array   | O(n)  | Percorre o array uma vez; conferir cada id é O(1) |
-
+| Buscar música por id (biblioteca) | O(1) | `get` do Map `porId` |
+| Listar músicas (biblioteca)       | O(n) | Copia os valores do Map para um array novo |
+| Marcar na playlist (biblioteca)   | O(1) | `has` e `add` do Set `naPlaylist` |
+| Desmarcar da playlist (biblioteca)| O(1) | `delete` do Set `naPlaylist` |
+| Checar se está na playlist        | O(1) | `has` do Set `naPlaylist` |
+| Calcular duração total (recursão) | O(n) | Percorre cada música da lista uma vez somando `duracao` |
 ## Recursão
 
-_Qual função é recursiva e onde está._
+A função `duracaoTotal(musicas, indice = 0)`, em `src/biblioteca.js`, calcula a soma da duração (em segundos) de uma lista de músicas de forma recursiva:
+
+- **Caso base:** quando `indice >= musicas.length`, a lista acabou e a função retorna `0`.
+- **Caso recursivo:** soma `musicas[indice].duracao` com o retorno de `duracaoTotal(musicas, indice + 1)`, avançando um índice por chamada até chegar ao fim.
 
 ## Registro de uso de IA
 
@@ -107,3 +116,4 @@ _Qual função é recursiva e onde está._
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                                                   | —                                                                                                                          |
 | Estrutura inicial do repositório | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes. | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado. |
+| Biblioteca e testes (`src/biblioteca.js`, `tests/biblioteca.test.js`) | Apoio para revisar casos de borda nos testes com `console.assert`, entender o fluxo de branches/PR no Git e organizar a explicação da complexidade e recursão. | Sugestões prontas de código sem passar pelos testes manuais ou commits grandes agrupando tudo de uma vez. |
