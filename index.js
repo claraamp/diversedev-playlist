@@ -23,53 +23,26 @@ import {
   totalFavoritos,
   filtrarFavoritas,
 } from "./src/favoritos.js";
-
-// TEMPORÁRIO: músicas de teste até o PR #3 (biblioteca) entrar na main.
-// Depois, trocar pelo import de musicasMockadas de ./src/biblioteca.js.
-const musicasTemporarias = [
-  {
-    id: "m01",
-    titulo: "Apple featuring the japanese house",
-    artista: "Charli xcx, The Japanese House",
-    album: "Apple featuring the japanese house",
-    duracao: 157,
-  },
-  {
-    id: "m03",
-    titulo: "Left Alone",
-    artista: "Fiona Apple",
-    album: "The Idler Wheel Is Wiser Than the Driver of the Screw",
-    duracao: 290,
-  },
-  {
-    id: "m05",
-    titulo: "Super Rich Kids",
-    artista: "Frank Ocean, Earl Sweatshirt",
-    album: "channel ORANGE",
-    duracao: 304,
-  },
-  {
-    id: "m09",
-    titulo: "Pink Light",
-    artista: "MUNA",
-    album: "Saves The World",
-    duracao: 251,
-  },
-  {
-    id: "m11",
-    titulo: "Chanel",
-    artista: "Frank Ocean",
-    album: "Chanel",
-    duracao: 210,
-  },
-];
+import {
+  musicasMockadas,
+  criarBiblioteca,
+  buscarMusica,
+  listarMusicas,
+  marcarNaPlaylist,
+  desmarcarDaPlaylist,
+  estaNaPlaylist,
+  duracaoTotal,
+} from "./src/biblioteca.js";
 
 // ---------- Estado ----------
 
-// Playlist começa com 3 das 5 músicas, para o botão + ter o que adicionar.
+// Biblioteca (Mirely): Map id -> música e Set com os ids que estão na playlist.
+const biblioteca = criarBiblioteca(musicasMockadas);
+
+// Playlist começa com 5 das 12 músicas, como no rascunho da tela.
 const playlist = criarLista();
-for (const musica of musicasTemporarias.slice(0, 3)) {
-  adicionar(playlist, musica);
+for (const id of ["m01", "m03", "m05", "m09", "m10"]) {
+  adicionarNaPlaylist(id);
 }
 
 // Fila "tocar em seguida" (Roberta).
@@ -93,6 +66,7 @@ const elementos = {
   qtdFavoritas: document.getElementById("qtd-favoritas"),
   listaPlaylist: document.getElementById("lista-playlist"),
   playlistVazia: document.getElementById("playlist-vazia"),
+  duracaoTotal: document.getElementById("duracao-total"),
   listaFila: document.getElementById("lista-fila"),
   filaVazia: document.getElementById("fila-vazia"),
 };
@@ -121,16 +95,19 @@ function plural(n, singular, plural) {
   return `${n} ${n === 1 ? singular : plural}`;
 }
 
-// Acha a música da biblioteca pelo id.
-// TEMPORÁRIO: com o PR #3, vira a busca O(1) no Map da biblioteca (Mirely).
-function musicaPorId(id) {
-  return musicasTemporarias.find((musica) => musica.id === id);
+// Adiciona na playlist só se o Set da biblioteca deixar (evita duplicata em O(1)).
+// Declarada com function para poder ser usada antes desta linha, na montagem inicial.
+function adicionarNaPlaylist(id) {
+  if (marcarNaPlaylist(biblioteca, id)) {
+    adicionar(playlist, buscarMusica(biblioteca, id));
+  }
 }
 
-// Diz se a música já está na playlist.
-// TEMPORÁRIO: com o PR #3, vira a checagem O(1) no Set da biblioteca (Mirely).
-function estaNaPlaylist(id) {
-  return paraArray(playlist).some((musica) => musica.id === id);
+// Tira da playlist e libera o id no Set, para a música poder ser adicionada de novo.
+function removerDaPlaylist(id) {
+  if (remover(playlist, id) !== null) {
+    desmarcarDaPlaylist(biblioteca, id);
+  }
 }
 
 // Devolve o foco ao mesmo botão da mesma música depois de redesenhar a tela,
@@ -152,9 +129,8 @@ function renderizarBiblioteca() {
   elementos.listaBiblioteca.replaceChildren();
 
   const soFavoritas = filtro === "favoritas";
-  const visiveis = soFavoritas
-    ? filtrarFavoritas(favoritos, musicasTemporarias)
-    : musicasTemporarias;
+  const todas = listarMusicas(biblioteca);
+  const visiveis = soFavoritas ? filtrarFavoritas(favoritos, todas) : todas;
 
   for (const musica of visiveis) {
     const linha = criarLinha("modelo-biblioteca", {
@@ -173,7 +149,7 @@ function renderizarBiblioteca() {
       "aria-label",
       `Tocar ${musica.titulo} em seguida`,
     );
-    botaoAdicionar.disabled = estaNaPlaylist(musica.id);
+    botaoAdicionar.disabled = estaNaPlaylist(biblioteca, musica.id);
 
     const coracao = linha.querySelector('[data-acao="favoritar"]');
     coracao.setAttribute("aria-label", `Favoritar ${musica.titulo}`);
@@ -251,7 +227,8 @@ function renderizar() {
   renderizarPlaylist();
   renderizarFila();
   elementos.resumo.textContent = `${plural(playlist.tamanho, "música", "músicas")} na playlist · ${tamanhoFila(fila)} na fila`;
-  // Duração total: entra com a função recursiva da biblioteca (PR #3).
+  // Duração total com a função recursiva da biblioteca (Mirely).
+  elementos.duracaoTotal.textContent = `Duração total ${formatarTempo(duracaoTotal(paraArray(playlist)))}`;
 }
 
 // ---------- Ações dos botões ----------
@@ -263,12 +240,10 @@ elementos.listaBiblioteca.addEventListener("click", (evento) => {
 
   const acao = botao.dataset.acao;
   const id = botao.closest("li").dataset.id;
-  const musica = musicaPorId(id);
-
-  if (acao === "adicionar" && !estaNaPlaylist(id)) {
-    adicionar(playlist, musica);
+  if (acao === "adicionar") {
+    adicionarNaPlaylist(id);
   } else if (acao === "em-seguida") {
-    enfileirar(fila, musica);
+    enfileirar(fila, buscarMusica(biblioteca, id));
   } else if (acao === "favoritar") {
     alternarFavorito(favoritos, id);
   }
@@ -301,7 +276,7 @@ elementos.listaPlaylist.addEventListener("click", (evento) => {
   const posicao = paraArray(playlist).findIndex((musica) => musica.id === id);
 
   if (acao === "remover") {
-    remover(playlist, id);
+    removerDaPlaylist(id);
   } else if (acao === "subir") {
     mover(playlist, id, posicao - 1);
   } else if (acao === "descer") {
