@@ -10,6 +10,7 @@ Projeto integrador do módulo Fundamentos de JavaScript (Ada Tech).
 | 2. Fila "tocar em seguida"                  | Roberta     | `src/fila.js`                   |
 | 3. Player (próxima e voltar)                | Sabinnie    | `src/player.js`                 |
 | 4. Biblioteca, recursão e arquivo principal | Mirely      | `src/biblioteca.js`, `index.js` |
+| 5. Favoritos (músicas favoritas)            | Lívia       | `src/favoritos.js`, `favoritos.test.js` |
 
 ## Como trabalhamos no repositório
 
@@ -33,6 +34,7 @@ comentário do responsável), criada direto na `main` para todas partirem da mes
 | 2. Fila                           | `feat/fila`         |
 | 3. Player                         | `feat/player`       |
 | 4. Biblioteca e arquivo principal | `feat/biblioteca`   |
+| 5. Favoritos                      | `feat/favoritos`    |
 
 ```bash
 git switch main && git pull           # parte da main atualizada
@@ -63,22 +65,37 @@ Foi pensado para quem quer montar e controlar uma sequência de músicas de form
 
 _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escreve a sua._
 
-- **Lista ligada (playlist):** _Pessoa 1_
+- **Lista duplamente ligada (playlist):** feita do zero com funções e objetos, sem classes (`src/listaLigada.js`). Guarda as músicas na ordem em que serão tocadas. Cada nó aponta para o anterior e o próximo, então remover e mover só religam ponteiros, sem deslocar os outros elementos como aconteceria num array. A lista guarda `inicio`, `fim` e `tamanho`; o ponteiro `fim` deixa a adição no final em O(1).
 - **Fila (tocar em seguida):** _Pessoa 2_
 - **Pilha (histórico do voltar):** _Pessoa 3_
 - **Map e Set (biblioteca):** _Pessoa 4_
+- **Set (favoritos):** _Pessoa 5_
 
 ## Alternativas consideradas
 
-_Que outras estruturas poderiam resolver e por que não foram usadas._
+- **Array para a playlist:** remover ou mover uma música do meio exige deslocar todos os elementos seguintes (`splice` é O(n) em deslocamentos). Na lista ligada, a operação é só religar ponteiros.
+- **Lista simplesmente ligada:** para remover um nó seria preciso percorrer a lista até o anterior dele. Na lista dupla o nó já conhece os dois vizinhos, e desligá-lo é O(1).
 
 - Dados mockados em vez da API TheAudioDB: _justificar_
+- Array de ids em vez de Set nos favoritos: `includes` seria O(n) e a checagem de duplicata teria que ser feita na mão.
+- Guardar a música inteira nos favoritos: duplicaria os dados que já estão na biblioteca.
 
 ## Complexidade
 
-| Operação | Big O | Observação |
-| -------- | ----- | ---------- |
-|          |       |            |
+| Operação                        | Big O | Observação                                      |
+| ------------------------------- | ----- | ----------------------------------------------- |
+| Adicionar música no fim (lista) | O(1)  | Ponteiro `fim`                                  |
+| Buscar música por id (lista)    | O(n)  | Percorre a partir do início                     |
+| Remover música (lista)          | O(n)  | Busca O(n); desligar o nó é O(1)                |
+| Mover música de posição (lista) | O(n)  | Busca e caminhada até a posição; religar é O(1) |
+| Converter a playlist em array   | O(n)  | Usado pela interface e para buscar/ordenar      |
+| Favoritar música (favoritos)    | O(1)  | `has` e `add` do Set                            |
+| Desfavoritar música (favoritos) | O(1)  | `delete` do Set                                 |
+| Alternar favorito (favoritos)   | O(1)  | `has` e `add`/`delete` do Set                   |
+| Checar se é favorita (favoritos)| O(1)  | `has` do Set                                    |
+| Contar favoritas (favoritos)    | O(1)  | `size` do Set                                   |
+| Listar ids favoritos (favoritos)| O(n)  | Copia os ids do Set para um array               |
+| Filtrar favoritas de um array   | O(n)  | Percorre o array uma vez; conferir cada id é O(1) |
 
 ## Recursão
 
@@ -86,7 +103,7 @@ _Qual função é recursiva e onde está._
 
 ## Registro de uso de IA
 
-| Onde                             | O que foi aceito                                                                                                                | O que foi rejeitado e por quê                                                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                   | —                                                                                                                                                  |
+| Onde                             | O que foi aceito                                                                                                                                                | O que foi rejeitado e por quê                                                                                              |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                                                   | —                                                                                                                          |
 | Estrutura inicial do repositório | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes. | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado. |
