@@ -56,4 +56,16 @@ function espiar(fila) {
   return fila.inicio.valor;
 }
 
-export { criarFila, estaVazia, tamanho, enfileirar, desenfileirar, espiar };
+// Devolve os valores da fila num array, do próximo a tocar até o último,
+// sem tirar ninguém. Usado para mostrar a seção "A seguir". Custo: O(n).
+function paraArray(fila) {
+  const valores = [];
+  let atual = fila.inicio;
+  while (atual !== null) {
+    valores.push(atual.valor);
+    atual = atual.proxima;
+  }
+  return valores;
+}
+
+export { criarFila, estaVazia, tamanho, enfileirar, desenfileirar, espiar, paraArray };
