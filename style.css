@@ -1,0 +1,380 @@
+/* Paleta do grupo + dois tons de apoio para contraste (branco dos cartões e texto secundário). */
+:root {
+  --marinho: #00105b;
+  --roxo: #6061b6;
+  --lilas: #c9b5e0;
+  --creme: #fcf9ec;
+  --branco: #ffffff;
+  --texto-secundario: #4a5280;
+  --borda: #e4dcef;
+  --divisoria: #eee8f5;
+  --lilas-claro: #f3eef8;
+
+  --fonte-titulo: "DM Sans", system-ui, sans-serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+  --raio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--marinho);
+  font-family: var(--fonte-texto);
+  font-size: 15px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--roxo);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Estrutura da página ---------- */
+
+.pagina {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Três colunas que viram uma só em telas estreitas (flex-wrap). */
+.colunas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.coluna-biblioteca {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.coluna-playlist {
+  flex: 2 1 420px;
+  min-width: 0;
+}
+
+.coluna-lateral {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.painel {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.painel-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.texto-secundario {
+  color: var(--texto-secundario);
+}
+
+.texto-pequeno {
+  font-size: 13px;
+}
+
+.estado-vazio {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--texto-secundario);
+}
+
+/* ---------- Filtro Todas / Favoritas ---------- */
+
+.filtro {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--lilas-claro);
+  border-radius: 12px;
+}
+
+.filtro button {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--marinho);
+  font-weight: 600;
+}
+
+.filtro button[aria-pressed="true"] {
+  background: var(--marinho);
+  color: var(--creme);
+}
+
+/* ---------- Linhas das listas ---------- */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-top: 1px solid var(--divisoria);
+}
+
+.linha-texto {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.linha-titulo {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linha-detalhe {
+  color: var(--texto-secundario);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linha-posicao {
+  flex: none;
+  width: 24px;
+  text-align: right;
+  color: var(--texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+.linha-posicao-fila {
+  text-align: left;
+  color: var(--roxo);
+  font-weight: 600;
+}
+
+.linha-duracao {
+  flex: none;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+}
+
+.linha-playlist {
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.linha-playlist + .linha-playlist {
+  margin-top: 2px;
+}
+
+/* Música que está tocando, marcada pelo index.js com a classe "tocando". */
+.linha-playlist.tocando {
+  background: var(--lilas-claro);
+  border-color: var(--lilas);
+}
+
+.linha-playlist.tocando .linha-titulo {
+  color: var(--roxo);
+}
+
+/* ---------- Botões ---------- */
+
+.botao-icone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: var(--branco);
+  color: var(--marinho);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.botao-icone:not(:disabled):hover {
+  background: var(--lilas-claro);
+}
+
+.botao-destaque {
+  color: var(--roxo);
+}
+
+/* Coração: vazio por padrão, preenchido quando aria-pressed="true". */
+.botao-coracao {
+  border: 0;
+  background: transparent;
+  color: var(--roxo);
+}
+
+.botao-coracao svg {
+  fill: none;
+}
+
+.botao-coracao[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* ---------- Tocando agora ---------- */
+
+.painel-escuro {
+  background: var(--marinho);
+  border-color: var(--marinho);
+  color: var(--creme);
+  gap: 16px;
+}
+
+.rotulo {
+  font-family: var(--fonte-texto);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--lilas);
+}
+
+.painel-escuro .botao-coracao {
+  color: var(--lilas);
+}
+
+#musica-atual {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #e6dcf2;
+}
+
+.atual-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--creme);
+}
+
+.atual-detalhe {
+  color: var(--lilas);
+  font-size: 13px;
+}
+
+.controles {
+  display: flex;
+  gap: 12px;
+}
+
+.botao-redondo {
+  flex: 1;
+  height: 48px;
+  border-radius: 24px;
+  border: 1px solid var(--roxo);
+  background: transparent;
+  color: var(--creme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.botao-principal {
+  border: 0;
+  background: var(--lilas);
+  color: var(--marinho);
+  font-weight: 600;
+}
+
+/* Coraçãozinho ao lado das favoritas na playlist. */
+.icone-favorita {
+  flex: none;
+  fill: var(--roxo);
+}
+
+/* ---------- Telas estreitas (celular) ---------- */
+
+/* Na playlist, os botões descem para uma segunda linha para o título caber. */
+@media (max-width: 560px) {
+  .linha-playlist {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .linha-playlist .linha-texto {
+    flex-basis: calc(100% - 100px);
+  }
+
+  .linha-playlist [data-acao="subir"] {
+    margin-left: auto;
+  }
+}

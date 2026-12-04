@@ -4,13 +4,14 @@ Projeto integrador do módulo Fundamentos de JavaScript (Ada Tech).
 
 ## Integrantes
 
-| Parte                                       | Responsável | Arquivo                         |
-| ------------------------------------------- | ----------- | ------------------------------- |
-| 1. Playlist (lista ligada)                  | Clara       | `src/listaLigada.js`            |
-| 2. Fila "tocar em seguida"                  | Roberta     | `src/fila.js`                   |
-| 3. Player (próxima e voltar)                | Sabinnie    | `src/player.js`                 |
-| 4. Biblioteca, recursão e arquivo principal | Mirely      | `src/biblioteca.js`, `index.js` |
-| 5. Favoritos (músicas favoritas)            | Lívia       | `src/favoritos.js`, `favoritos.test.js` |
+| Parte                            | Responsável | Arquivo                                              |
+| -------------------------------- | ----------- | ---------------------------------------------------- |
+| 1. Playlist (lista ligada)       | Clara       | `src/listaLigada.js`                                 |
+| 2. Fila "tocar em seguida"       | Roberta     | `src/fila.js`                                        |
+| 3. Player (próxima e voltar)     | Sabinnie    | `src/player.js`                                      |
+| 4. Biblioteca e recursão         | Mirely      | `src/biblioteca.js`                                  |
+| 5. Favoritos (músicas favoritas) | Lívia       | `src/favoritos.js`, `favoritos.test.js`              |
+| 6. Interface                     | Clara       | `index.html`, `style.css`, `index.js`, `favicon.svg` |
 
 ## Como trabalhamos no repositório
 
@@ -28,13 +29,14 @@ Ninguém commita direto na `main`. Cada parte é feita numa branch própria e en
 A única exceção foi a estrutura inicial do projeto (pastas e um arquivo por parte, só com o
 comentário do responsável), criada direto na `main` para todas partirem da mesma base.
 
-| Parte                             | Branch              |
-| --------------------------------- | ------------------- |
-| 1. Lista ligada                   | `feat/lista-ligada` |
-| 2. Fila                           | `feat/fila`         |
-| 3. Player                         | `feat/player`       |
-| 4. Biblioteca e arquivo principal | `feat/biblioteca`   |
-| 5. Favoritos                      | `feat/favoritos`    |
+| Parte           | Branch              |
+| --------------- | ------------------- |
+| 1. Lista ligada | `feat/lista-ligada` |
+| 2. Fila         | `feat/fila`         |
+| 3. Player       | `feat/player`       |
+| 4. Biblioteca   | `feat/biblioteca`   |
+| 5. Favoritos    | `feat/favoritos`    |
+| 6. Interface    | `feat/interface`    |
 
 ```bash
 git switch main && git pull           # parte da main atualizada
@@ -59,7 +61,7 @@ Ao criar o arquivo de testes da sua parte, inclua-o em `tests/index.html` e no s
 
 Sistema de playlist de músicas que roda no navegador. O usuário pode adicionar e remover músicas, reorganizar a ordem da playlist, avançar e voltar entre faixas e colocar músicas na fila "tocar em seguida", que passam na frente da ordem normal, como no Spotify.
 
-Foi pensado para quem quer montar e controlar uma sequência de músicas de forma simples. O objetivo principal do projeto é mostrar, na prática, como diferentes estruturas de dados resolvem cada parte do problema: a ordem da playlist, a fila de prioridade, o histórico de reprodução e a busca rápida por músicas.
+Foi pensado para quem quer montar e controlar uma sequência de músicas de forma simples. O objetivo principal do projeto é mostrar, na prática, como diferentes estruturas de dados resolvem cada parte do problema: a ordem da playlist, a fila "tocar em seguida", o histórico de reprodução e a busca rápida por músicas.
 
 ## Estruturas usadas
 
@@ -82,20 +84,20 @@ _Quais estruturas, onde e por que cada uma foi escolhida. Cada responsável escr
 
 ## Complexidade
 
-| Operação                        | Big O | Observação                                      |
-| ------------------------------- | ----- | ----------------------------------------------- |
-| Adicionar música no fim (lista) | O(1)  | Ponteiro `fim`                                  |
-| Buscar música por id (lista)    | O(n)  | Percorre a partir do início                     |
-| Remover música (lista)          | O(n)  | Busca O(n); desligar o nó é O(1)                |
-| Mover música de posição (lista) | O(n)  | Busca e caminhada até a posição; religar é O(1) |
-| Converter a playlist em array   | O(n)  | Usado pela interface e para buscar/ordenar      |
-| Favoritar música (favoritos)    | O(1)  | `has` e `add` do Set                            |
-| Desfavoritar música (favoritos) | O(1)  | `delete` do Set                                 |
-| Alternar favorito (favoritos)   | O(1)  | `has` e `add`/`delete` do Set                   |
-| Checar se é favorita (favoritos)| O(1)  | `has` do Set                                    |
-| Contar favoritas (favoritos)    | O(1)  | `size` do Set                                   |
-| Listar ids favoritos (favoritos)| O(n)  | Copia os ids do Set para um array               |
-| Filtrar favoritas de um array   | O(n)  | Percorre o array uma vez; conferir cada id é O(1) |
+| Operação                         | Big O | Observação                                        |
+| -------------------------------- | ----- | ------------------------------------------------- |
+| Adicionar música no fim (lista)  | O(1)  | Ponteiro `fim`                                    |
+| Buscar música por id (lista)     | O(n)  | Percorre a partir do início                       |
+| Remover música (lista)           | O(n)  | Busca O(n); desligar o nó é O(1)                  |
+| Mover música de posição (lista)  | O(n)  | Busca e caminhada até a posição; religar é O(1)   |
+| Converter a playlist em array    | O(n)  | Usado pela interface e para buscar/ordenar        |
+| Favoritar música (favoritos)     | O(1)  | `has` e `add` do Set                              |
+| Desfavoritar música (favoritos)  | O(1)  | `delete` do Set                                   |
+| Alternar favorito (favoritos)    | O(1)  | `has` e `add`/`delete` do Set                     |
+| Checar se é favorita (favoritos) | O(1)  | `has` do Set                                      |
+| Contar favoritas (favoritos)     | O(1)  | `size` do Set                                     |
+| Listar ids favoritos (favoritos) | O(n)  | Copia os ids do Set para um array                 |
+| Filtrar favoritas de um array    | O(n)  | Percorre o array uma vez; conferir cada id é O(1) |
 
 ## Recursão
 
@@ -103,7 +105,9 @@ _Qual função é recursiva e onde está._
 
 ## Registro de uso de IA
 
-| Onde                             | O que foi aceito                                                                                                                                                | O que foi rejeitado e por quê                                                                                              |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Documento de planejamento        | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                                                   | —                                                                                                                          |
-| Estrutura inicial do repositório | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes. | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado. |
+| Onde                               | O que foi aceito                                                                                                                                                                                                                                                                                                                                                                             | O que foi rejeitado e por quê                                                                                                                                                                                                            |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documento de planejamento          | PDF estruturado juntando as funcionalidades, estruturas, complexidade, divisão e marcos decididos pelo grupo.                                                                                                                                                                                                                                                                                | —                                                                                                                                                                                                                                        |
+| Estrutura inicial do repositório   | Estrutura de pastas do plano na `main`: um arquivo por parte só com o comentário do responsável, `package.json`, `.gitignore`, este README e a pasta de testes.                                                                                                                                                                                                                              | Código ou assinaturas na `main`: cada integrante escreve o conteúdo da própria parte na sua branch, como pede o enunciado.                                                                                                               |
+| Design da interface (Clara)        | Rascunho interativo da tela feito pela IA num canvas, a partir dos requisitos do projeto: quatro áreas (biblioteca, playlist, tocando agora e a seguir), paleta do grupo (`#00105B`, `#6061B6`, `#C9B5E0`, `#FCF9EC`), fontes DM Sans (títulos) e Inter (texto) e as 12 músicas escolhidas por Clara. Dois tons de apoio (branco e `#4A5280`) acrescentados pela IA para garantir contraste. | Primeira versão com tema escuro e fonte Space Grotesk: trocadas pela paleta do grupo e por DM Sans. Capas dos álbuns: deixadas de fora por direitos autorais. React: exige build, não é cobrado no módulo e nem todas do grupo conhecem. |
+| Implementação da interface (Clara) | `index.html` (estrutura com modelos `<template>` das linhas), `style.css` (paleta em variáveis, layout responsivo) e `favicon.svg` gerados pela IA; `index.js` validado em passos (playlist, biblioteca e fila, favoritos, biblioteca real, player)                                                                                                                                          | Percorrer os nós da fila direto no `index.js`: a tela dependeria dos detalhes internos da estrutura; foi pedido à Roberta um `paraArray(fila)`.                                                                                          |

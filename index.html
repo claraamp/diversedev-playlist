@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playlist de Músicas</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <header class="cabecalho">
+        <h1>Playlist de Músicas</h1>
+        <p id="resumo" class="texto-secundario"></p>
+      </header>
+
+      <main class="colunas">
+        <!-- Biblioteca: músicas disponíveis para adicionar, tocar em seguida e favoritar -->
+        <section
+          class="painel coluna-biblioteca"
+          aria-labelledby="titulo-biblioteca"
+        >
+          <h2 id="titulo-biblioteca">Biblioteca</h2>
+
+          <div class="filtro" role="group" aria-label="Filtrar biblioteca">
+            <button type="button" id="filtro-todas" aria-pressed="true">
+              Todas
+            </button>
+            <button type="button" id="filtro-favoritas" aria-pressed="false">
+              Favoritas · <span id="qtd-favoritas">0</span>
+            </button>
+          </div>
+
+          <p id="biblioteca-vazia" class="estado-vazio" hidden>
+            Nenhuma favorita ainda. Toque no coração para favoritar.
+          </p>
+          <ul id="lista-biblioteca" class="lista"></ul>
+        </section>
+
+        <!-- Playlist: a ordem de reprodução (lista duplamente ligada) -->
+        <section
+          class="painel coluna-playlist"
+          aria-labelledby="titulo-playlist"
+        >
+          <div class="painel-topo">
+            <h2 id="titulo-playlist">Playlist</h2>
+            <span id="duracao-total" class="texto-secundario"></span>
+          </div>
+
+          <p id="playlist-vazia" class="estado-vazio" hidden>
+            A playlist está vazia. Use o botão + na biblioteca.
+          </p>
+          <ol id="lista-playlist" class="lista"></ol>
+        </section>
+
+        <div class="coluna-lateral">
+          <!-- Tocando agora: próxima e voltar (player) -->
+          <section
+            class="painel painel-escuro"
+            aria-labelledby="titulo-tocando"
+          >
+            <div class="painel-topo">
+              <h2 id="titulo-tocando" class="rotulo">Tocando agora</h2>
+              <button
+                type="button"
+                id="btn-favoritar-atual"
+                class="botao-icone botao-coracao"
+                aria-pressed="false"
+                aria-label="Favoritar música atual"
+                hidden
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div id="musica-atual" aria-live="polite">
+              <p id="nada-tocando">
+                Nada tocando. Aperte próxima para começar.
+              </p>
+            </div>
+
+            <div class="controles">
+              <button
+                type="button"
+                id="btn-voltar"
+                class="botao-redondo"
+                disabled
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6l-9 6 9 6V6zM6 6v12" />
+                </svg>
+                Voltar
+              </button>
+              <button
+                type="button"
+                id="btn-proxima"
+                class="botao-redondo botao-principal"
+                disabled
+              >
+                Próxima
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l9 6-9 6V6zM18 6v12" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- A seguir: fila "tocar em seguida" -->
+          <section class="painel" aria-labelledby="titulo-fila">
+            <h2 id="titulo-fila">A seguir</h2>
+            <p class="texto-secundario texto-pequeno">
+              Tocam antes da playlist, na ordem em que entraram.
+            </p>
+            <p id="fila-vazia" class="estado-vazio">Fila vazia.</p>
+            <ol id="lista-fila" class="lista"></ol>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!--
+      Modelos das linhas. O index.js copia um modelo para cada música
+      e preenche os campos marcados com data-campo.
+    -->
+    <template id="modelo-biblioteca">
+      <li class="linha">
+        <div class="linha-texto">
+          <span class="linha-titulo" data-campo="titulo"></span>
+          <span class="linha-detalhe" data-campo="detalhe"></span>
+        </div>
+        <button
+          type="button"
+          class="botao-icone botao-coracao"
+          data-acao="favoritar"
+          aria-pressed="false"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="botao-icone"
+          data-acao="adicionar"
+          title="Adicionar à playlist"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="botao-icone botao-destaque"
+          data-acao="em-seguida"
+          title="Tocar em seguida"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h11M4 12h11M4 18h7M17 14v6M14 17h6" />
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <template id="modelo-playlist">
+      <li class="linha linha-playlist">
+        <span class="linha-posicao" data-campo="posicao"></span>
+        <div class="linha-texto">
+          <span class="linha-titulo" data-campo="titulo"></span>
+          <span class="linha-detalhe" data-campo="detalhe"></span>
+        </div>
+        <svg
+          class="icone-favorita"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          role="img"
+          aria-label="Favorita"
+          hidden
+        >
+          <path
+            d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+          />
+        </svg>
+        <span class="linha-duracao" data-campo="duracao"></span>
+        <button
+          type="button"
+          class="botao-icone"
+          data-acao="subir"
+          title="Subir"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 15l6-6 6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="botao-icone"
+          data-acao="descer"
+          title="Descer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="botao-icone"
+          data-acao="remover"
+          title="Remover"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <template id="modelo-fila">
+      <li class="linha">
+        <span
+          class="linha-posicao linha-posicao-fila"
+          data-campo="posicao"
+        ></span>
+        <div class="linha-texto">
+          <span class="linha-titulo" data-campo="titulo"></span>
+          <span class="linha-detalhe" data-campo="detalhe"></span>
+        </div>
+      </li>
+    </template>
+
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>
